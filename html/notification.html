@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmLink - Notifications</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+<div class="phone notifications-page">
+
+    <div class="notifications-header">
+        <h2>🔔 Notifications</h2>
+        <p>Stay updated with your booking</p>
+    </div>
+
+    <div class="notification-status-card">
+
+    <span class="status-icon">✓</span>
+
+    <div>
+        <small>Current Booking Status</small>
+        <h3>Quality Check</h3>
+        <p>Your produce is currently being checked.</p>
+    </div>
+
+</div>
+
+    <div class="notification-list">
+
+        <div class="notification-card">
+            <div class="notification-icon">✓</div>
+            <div>
+                <h3>Slot Confirmed</h3>
+                <p>
+    Your <span id="notificationCommodity">booking</span>
+    is confirmed for
+    <span id="notificationDate">your selected date</span>
+    at
+    <span id="notificationTime">your selected time</span>.
+</p>
+                <span>Today, 8:30 AM</span>
+            </div>
+        </div>
+
+        <div class="notification-card">
+            <div class="notification-icon">📍</div>
+            <div>
+                <h3>Farmer Arrived</h3>
+                <p>You have reached the procurement centre.</p>
+                <span>Today, 9:05 AM</span>
+            </div>
+        </div>
+
+        <div class="notification-card">
+            <div class="notification-icon">⏳</div>
+            <div>
+                <h3>Quality Check Started</h3>
+                <p>Your produce is currently being checked.</p>
+                <span>Today, 9:20 AM</span>
+            </div>
+        </div>
+
+        <div class="notification-card">
+            <div class="notification-icon">⚖</div>
+            <div>
+                <h3>Weighing Pending</h3>
+                <p>Your produce will be weighed after quality checking.</p>
+                <span>Waiting</span>
+            </div>
+        </div>
+
+        <div class="notification-card">
+            <div class="notification-icon">💰</div>
+            <div>
+                <h3>Payment Pending</h3>
+                <p>Payment will be processed after procurement.</p>
+                <span>Waiting</span>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="home-back-btn"
+            onclick="window.location.href='home.html'">
+        ← Back to Home
+    </button>
+
+</div>
+
+<script src="../JS/app.js"></script>
+
+</body>
+</html>

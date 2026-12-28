@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FarmLink - Book Slot</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+
+<body>
+
+    <div class="booking-page">
+
+        <!-- Heading -->
+
+        <div class="booking-header">
+
+            <span>←</span>
+
+            <h1>Book Your Slot</h1>
+
+        </div>
+
+
+        <!-- Crop -->
+
+        <h3>Select Commodity</h3>
+
+        <div class="crop-container">
+
+            <button class="crop-btn"
+        onclick="selectCommodity('Paddy',this)">
+    🌾 Paddy
+</button>
+
+<button class="crop-btn"
+        onclick="selectCommodity('Wheat',this)">
+    🌾 Wheat
+</button>
+
+<button class="crop-btn"
+        onclick="selectCommodity('Maize',this)">
+    🌽 Maize
+</button>
+
+            
+        </div>
+
+
+        <!-- Centre -->
+
+        <h3>Select Procurement Centre</h3>
+
+        <select class="select-box" id="centreSelect">
+
+    <option value="Coimbatore Procurement Centre">
+        Coimbatore Procurement Centre
+    </option>
+
+    <option value="Pollachi Procurement Centre">
+        Pollachi Procurement Centre
+    </option>
+
+    <option value="Tiruppur Procurement Centre">
+        Tiruppur Procurement Centre
+    </option>
+
+</select>
+
+
+
+        <!-- Date -->
+
+        <h3>Select Date</h3>
+
+        <div class="date-container">
+
+            <button class="date-btn"
+        onclick="selectDate('07 September 2026', this)">
+    MON<br>07
+</button>
+
+<button class="date-btn"
+        onclick="selectDate('08 September 2026', this)">
+    TUE<br>08
+</button>
+
+<button class="date-btn"
+        onclick="selectDate('09 September 2026', this)">
+    WED<br>09
+</button>
+
+<button class="date-btn"
+        onclick="selectDate('10 September 2026', this)">
+    THU<br>10
+</button>
+
+<button class="date-btn"
+        onclick="selectDate('11 September 2026', this)">
+    FRI<br>11
+</button>
+
+
+        </div>
+
+
+        <!-- Time -->
+
+        <h3>Select Time Slot</h3>
+
+        <div class="time-container">
+
+            <button class="time-btn"
+        onclick="selectTime('09:00 AM - 11:00 AM', this)">
+    09:00 AM - 11:00 AM
+    <span>Available</span>
+</button>
+
+<button class="time-btn"
+        onclick="selectTime('11:00 AM - 01:00 PM', this)">
+    11:00 AM - 01:00 PM
+    <span>Available</span>
+</button>
+
+<button class="time-btn"
+        onclick="selectTime('01:00 PM - 03:00 PM', this)">
+    01:00 PM - 03:00 PM
+    <span>Available</span>
+</button>
+
+
+        </div>
+
+
+        <!-- Confirm -->
+
+    <button
+    class="confirm-btn"
+    onclick="confirmBooking()">
+    Confirm Booking
+    </button>
+
+        
+
+    </div>
+    <script src="../JS/app.js"></script>
+
+</body>
+
+</html>

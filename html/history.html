@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FarmLink - Booking History</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+<div class="phone history-page">
+
+    <div class="history-header">
+        <h2>📋 Booking History</h2>
+        <p>View your procurement bookings</p>
+    </div>
+
+    <!-- Upcoming Booking -->
+    <div class="history-card">
+
+        <div class="history-top">
+            <h3><span id="historyCropIcon">🌾</span> <span id="historyCommodity">Paddy</span></h3>
+            <span class="history-status upcoming">
+                Upcoming
+            </span>
+        </div>
+
+        <p>📍<span id="historyCentre">Coimbatore Procurement Centre</span></p>
+
+        <div class="history-details">
+            <span>📅 <span id="historyDate">08 September 2026</span></span>
+            <span>⏰ <span id="historyTime">09:00 AM - 11:00 AM</span></span>
+        </div>
+
+        <p class="booking-id">
+            Booking ID: <span id="historyBookingId">Loading...</span>
+        </p>
+
+        <button class="track-history-btn"
+                onclick="window.location.href='tracking.html'">
+            Track Booking
+        </button>
+
+    </div>
+
+
+    <!-- Completed Booking -->
+    <div class="history-card">
+
+        <div class="history-top">
+            <h3>🌾 Wheat</h3>
+            <span class="history-status completed-status">
+                Completed
+            </span>
+        </div>
+
+        <p>📍 Pollachi Procurement Centre</p>
+
+        <div class="history-details">
+            <span>📅 25 August 2026</span>
+            <span>⏰ 10:00 AM - 12:00 PM</span>
+        </div>
+
+        <p class="booking-id">
+            Booking ID: FL20260825012
+        </p>
+
+    </div>
+
+
+    <!-- Completed Booking -->
+    <div class="history-card">
+
+        <div class="history-top">
+            <h3>🌽 Maize</h3>
+            <span class="history-status completed-status">
+                Completed
+            </span>
+        </div>
+
+        <p>📍 Tiruppur Procurement Centre</p>
+
+        <div class="history-details">
+            <span>📅 10 August 2026</span>
+            <span>⏰ 09:00 AM - 11:00 AM</span>
+        </div>
+
+        <p class="booking-id">
+            Booking ID: FL20260810008
+        </p>
+
+    </div>
+
+
+    <button class="home-back-btn"
+            onclick="window.location.href='home.html'">
+        ← Back to Home
+    </button>
+
+</div>
+
+<script src="../JS/app.js"></script>
+
+<script>
+    const savedBooking = JSON.parse(
+        localStorage.getItem("farmLinkBooking")
+    );
+
+    if (savedBooking) {
+
+        document.getElementById("historyCommodity").textContent =
+            savedBooking.commodity;
+
+        document.getElementById("historyCropIcon").textContent =
+            savedBooking.commodity === "Maize" ? "🌽" : "🌾";
+
+        document.getElementById("historyCentre").textContent =
+            savedBooking.centre;
+
+        document.getElementById("historyDate").textContent =
+            savedBooking.date;
+
+        document.getElementById("historyTime").textContent =
+            savedBooking.time;
+
+        document.getElementById("historyBookingId").textContent =
+            savedBooking.bookingId;
+    }
+</script>
+
+</body>
+</html>

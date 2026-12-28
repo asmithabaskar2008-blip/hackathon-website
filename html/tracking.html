@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FarmLink - Track Booking</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+
+<body>
+
+    
+<div class="tracking-page">
+
+    <!-- Header -->
+
+    <div class="tracking-header">
+
+        <span onclick="window.location.href='confirmation.html'">
+            ←
+        </span>
+
+        <h1>Track Booking</h1>
+
+    </div>
+
+
+    <!-- Current Booking -->
+
+    <div class="tracking-booking-info">
+
+        <h3>
+            <span id="trackingCropIcon">🌾</span>
+            <span id="trackingCommodity">Paddy</span>
+        </h3>
+
+        <p>📍 <span id="trackingCentre">Loading...</span></p>
+
+        <p><strong>Scheduled Date:</strong> <span id="trackingDate">Loading...</span></p>
+
+        <p><strong>Scheduled Slot:</strong> <span id="trackingTime">Loading...</span></p>
+
+    </div>
+
+
+    <!-- Booking ID -->
+
+        <div class="tracking-id">
+
+            <p class="tracking-id">
+            Booking ID:
+            <span id="trackingBookingId">Loading...</span>
+        </p>
+
+        </div>
+
+
+        <!-- Current Status -->
+
+        <div class="current-status">
+
+            <span class="status-icon">✓</span>
+
+            <div>
+
+                <p>Current Status</p>
+
+                <h2>Quality Check</h2>
+
+                <small>
+                    Your produce is being checked.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Process -->
+
+        <h3 class="process-title">
+            Procurement Process
+        </h3>
+
+
+        <div class="process">
+
+
+            <!-- Step 1 -->
+
+            <div class="process-step completed">
+
+                <div class="process-circle">
+                    ✓
+                </div>
+
+                <div class="process-content">
+
+                    <h3>Slot Booked</h3>
+
+                    <p>
+                        Your slot has been confirmed.
+                    </p>
+
+                    <small id="trackingSlotTime">
+                        Loading...
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Step 2 -->
+
+            <div class="process-step completed">
+
+                <div class="process-circle">
+                    ✓
+                </div>
+
+                <div class="process-content">
+
+                    <h3>Farmer Arrived</h3>
+
+                    <p>
+                        You reached the procurement centre.
+                    </p>
+
+                    <small>
+                        10:15 AM
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Step 3 -->
+
+            <div class="process-step active">
+
+                <div class="process-circle">
+                    ●
+                </div>
+
+                <div class="process-content">
+
+                    <h3>Quality Check</h3>
+
+                    <p>
+                        Produce quality is being checked.
+                    </p>
+
+                    <small>
+                        In Progress
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Step 4 -->
+
+            <div class="process-step">
+
+                <div class="process-circle">
+                    4
+                </div>
+
+                <div class="process-content">
+
+                    <h3>Weighing</h3>
+
+                    <p>
+                        Waiting for quality approval.
+                    </p>
+
+                    <small>
+                        Pending
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Step 5 -->
+
+            <div class="process-step">
+
+                <div class="process-circle">
+                    5
+                </div>
+
+                <div class="process-content">
+
+                    <h3>Payment</h3>
+
+                    <p>
+                        Payment will be processed.
+                    </p>
+
+                    <small>
+                        Pending
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+    <script src="../JS/app.js"></script>
+
+<script>
+    const savedBooking = JSON.parse(
+        localStorage.getItem("farmLinkBooking")
+    );
+
+    if (savedBooking) {
+
+        document.getElementById("trackingSlotTime").textContent =
+            savedBooking.time;
+
+        document.getElementById("trackingBookingId").textContent =
+            savedBooking.bookingId;
+
+        document.getElementById("trackingCommodity").textContent =
+            savedBooking.commodity;
+
+        document.getElementById("trackingCentre").textContent =
+            savedBooking.centre;
+
+        document.getElementById("trackingDate").textContent =
+            savedBooking.date;
+
+        document.getElementById("trackingTime").textContent =
+            savedBooking.time;
+
+        document.getElementById("trackingCropIcon").textContent =
+            savedBooking.commodity === "Maize" ? "🌽" : "🌾";
+    }
+</script>
+
+
+</body>
+
+</html>

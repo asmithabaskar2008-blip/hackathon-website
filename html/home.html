@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FarmLink Home</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+
+<body>
+
+    <div class="home-page">
+
+        <!--Modern Home Header -->
+
+        <div class="home-header">
+
+            <div class="farmer-welcome">
+                <p class="welcome-small">WELCOME BACK👋</p>
+                <h2>Hello, Farmer!</h2>
+                <p class="welcome-text">Manage your procurement easily</p>
+            </div>
+
+            <div class="notification" onclick="window.location.href='notification.html'">
+                🔔
+                <span class="notification-bandge">3</span>
+            </div>
+
+        </div>
+
+
+        <!-- Booking Banner -->
+
+        <div class="booking-banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">SMART PROCUREMENT</span>
+
+                <h2>Book Your Procurement Slot</h2>
+
+            <p>
+                Avoid long waiting times.
+                Choose your convenient slot.
+            </p>
+
+            <button class="banner-book-btn" onclick="window.location.href='booking.html'">
+                Book a Slot→
+            </button>
+            </div>
+
+        <div class="banner-icon">
+        🌾
+        </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+<h3 class="section-title">Quick Actions</h3>
+
+<div class="quick-actions">
+
+    <div class="quick-action"
+         onclick="window.location.href='booking.html'">
+        <div class="action-icon">🌾</div>
+        <h4>Book Slot</h4>
+        <p>Choose your time</p>
+    </div>
+
+    <div class="quick-action"
+         onclick="window.location.href='history.html'">
+        <div class="action-icon">📋</div>
+        <h4>My Bookings</h4>
+        <p>View bookings</p>
+    </div>
+
+    <div class="quick-action"
+         onclick="window.location.href='tracking.html'">
+        <div class="action-icon">📍</div>
+        <h4>Track Status</h4>
+        <p>Check progress</p>
+    </div>
+
+    <div class="quick-action"
+         onclick="window.location.href='notification.html'">
+        <div class="action-icon">🔔</div>
+        <h4>Notifications</h4>
+        <p>See updates</p>
+    </div>
+
+</div>
+
+    <!-- Recent Booking -->
+
+    <!-- Recent Booking -->
+
+<div class="recent-header">
+    <h3>Recent Booking</h3>
+
+    <span onclick="window.location.href='history.html'">
+        View All →
+    </span>
+</div>
+
+<div class="recent-booking">
+
+    <div class="recent-top">
+
+        <div class="crop-info">
+            <div class="crop-icon" id="homeCroplcon">🌾</div>
+
+            <div>
+                <h3 id="homeCommodity">Paddy</h3>
+                <p id="homeCentre">Coimbatore Procurement Centre</p>
+            </div>
+        </div>
+
+        <span class="status">Upcoming</span>
+
+    </div>
+
+    <div class="recent-details">
+
+        <div>
+            <small>Date</small>
+            <strong id="homeDate">08 Sep 2026</strong>
+        </div>
+
+        <div>
+            <small>Time</small>
+            <strong id="homeTime">09:00 AM</strong>
+        </div>
+
+        <div>
+            <small>Booking ID</small>
+            <strong id="homeBookingId">Loading...</strong>
+        </div>
+
+    </div>
+
+    <button class="recent-track-btn"
+            onclick="window.location.href='tracking.html'">
+        Track Booking →
+    </button>
+
+</div>
+
+        <!-- Bottom Navigation -->
+
+<div class="bottom-nav">
+
+    <div class="nav-item"
+         onclick="window.location.href='home.html'">
+        <div>🏠</div>
+        <span>Home</span>
+    </div>
+
+    <div class="nav-item"
+         onclick="window.location.href='history.html'">
+        <div>📋</div>
+        <span>Booking</span>
+    </div>
+
+    <div class="nav-item"
+         onclick="window.location.href='tracking.html'">
+        <div>📍</div>
+        <span>Track</span>
+    </div>
+
+    <div class="nav-item"
+         onclick="window.location.href='profile.html'">
+        <div>👤</div>
+        <span>Profile</span>
+    </div>
+
+</div>
+
+<script src="../JS/app.js"></script>
+
+<script>
+    const savedBooking = JSON.parse(
+        localStorage.getItem("farmLinkBooking")
+    );
+
+    if (savedBooking) {
+
+        document.getElementById("homeCommodity").textContent =
+            savedBooking.commodity;
+
+        document.getElementById("homeCentre").textContent =
+            savedBooking.centre;
+
+        document.getElementById("homeDate").textContent =
+            savedBooking.date;
+
+        document.getElementById("homeTime").textContent =
+            savedBooking.time;
+
+        document.getElementById("homeBookingId").textContent =
+            savedBooking.bookingId;
+
+        document.getElementById("homeCropIcon").textContent =
+            savedBooking.commodity === "Maize" ? "🌽" : "🌾";
+    }
+</script>
+
+
+</body>
+
+</html>
